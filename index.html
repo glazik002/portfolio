@@ -1,118 +1,82 @@
 
-console.log("Добро пожаловать в моё портфолио!");
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-// =================================
-// 🌐 WEB ПРОЕКТЫ
-// =================================
+  <title>MY PORTFOLIO</title>
 
-const webProjects = [
-  {
-    title: "Мой комикс",
-    description: "Мой первый комикс",
-    image: "https://i.postimg.cc/rpKzxNqP/1.png"
-  },
-  {
-    title: "моя презинтаия",
-    description: "Моя презинтаия",
-    image: "https://i.postimg.cc/wvnN7bLz/Snimok-ekrana-2026-11-24-192149.png"
-  }
-];
+  <link rel="stylesheet" href="style.css">
+</head>
 
-// =================================
-// ⚡ JAVASCRIPT ПРОЕКТЫ
-// =================================
+<body>
 
-// =================================
-// 🎮 ИГРЫ
-// =================================
+  <header>
+    <h1>MY PORTFOLIO</h1>
 
-const games = [
-  {
-    title: "Моя игра",
-    description: "Человек который не может умереть",
-    image: "https://i.postimg.cc/PJ8FW4j5/5e010d5c-eaf6-4c95-a711-701b36ccd3ea.png"
-  }
-];
+    <nav>
+      <a href="#home">Главная</a>
+      <a href="#web">Web</a>
+      <a href="#js">JavaScript</a>
+      <a href="#games">Игры</a>
+      <a href="#comic">Комикс</a>
+      <a href="#movie">Фильм</a>
+    </nav>
+  </header>
 
-// =================================
-// 📖 КОМИКС
-// =================================
+  <section class="hero" id="home">
+    <h2>Привет! Я начинающий разработчик 👋</h2>
 
-const comicImages = [
-  "https://i.postimg.cc/bvtpqCys/Snimok-ekrana-2026-11-24-192615.png",
-  "https://i.postimg.cc/YqrrQz36/Snimok-ekrana-2026-11-24-192623.png"
-];
+    <p>
+      Добро пожаловать в моё портфолио!
+      Здесь собраны мои проекты, игры и творчество.
+    </p>
 
-// =================================
-// 🎬 ТРЕЙЛЕР ФИЛЬМА
-// =================================
+    <a href="#web" class="btn">Посмотреть проекты</a>
+  </section>
 
-const movieLink = "https://i.postimg.cc/pTvbRPcs/Snimok-ekrana-2026-11-17-192948.png";
+  <section id="web">
+    <h2>🌐 Web проекты</h2>
+    <div class="cards" id="web-gallery"></div>
+  </section>
 
-// =================================
-// СОЗДАНИЕ КАРТОЧЕК
-// =================================
+  <section id="js">
+    <h2>⚡ JavaScript проекты</h2>
+    <div class="cards" id="js-gallery"></div>
+  </section>
 
-function createCards(projects, elementId) {
-  const gallery = document.getElementById(elementId);
+  <section id="games">
+    <h2>🎮 Мои игры</h2>
+    <div class="cards" id="games-gallery"></div>
+  </section>
 
-  gallery.innerHTML = "";
+  <section id="comic">
+    <h2>📖 Мой комикс</h2>
+    <p>Мальчик который хочет стать героем</p>
 
-  projects.forEach(project => {
-    const card = document.createElement("div");
-    card.className = "card";
+    <div class="comic" id="comic-gallery"></div>
+  </section>
 
-    const img = document.createElement("img");
-    img.src = project.image;
-    img.alt = project.title;
+  <section id="movie">
+    <h2>🎬 Мой фильм</h2>
+    <p>Трейлер фильма БЕЗДНА</p>
 
-    const title = document.createElement("h3");
-    title.textContent = project.title;
+    <div class="video">
+      <iframe
+        id="movie-video"
+        src=""
+        title="Мой фильм"
+        allowfullscreen>
+      </iframe>
+    </div>
+  </section>
 
-    const description = document.createElement("p");
-    description.textContent = project.description;
+  <footer>
+    <p>© 2026 My Portfolio. Все права защищены.</p>
+  </footer>
 
-    card.append(img, title, description);
-    gallery.appendChild(card);
-  });
-}
+  <script src="script.js"></script>
 
-// =================================
-// ДОБАВЛЕНИЕ ПРОЕКТОВ
-// =================================
-
-createCards(webProjects, "web-gallery");
-createCards(games, "games-gallery");
-
-// =================================
-// 📖 ДОБАВЛЕНИЕ КОМИКСА
-// =================================
-
-const comicGallery = document.getElementById("comic-gallery");
-
-comicGallery.innerHTML = "";
-
-comicImages.slice(0, 2).forEach((link, index) => {
-  const img = document.createElement("img");
-
-  img.src = link;
-  img.alt = "Страница комикса " + (index + 1);
-
-  comicGallery.appendChild(img);
-});
-
-// =================================
-// ДОБАВЛЕНИЕ ТРЕЙЛЕРА
-// =================================
-
-document.getElementById("movie-video").src = movieLink;
-
-// =================================
-// МЕНЮ
-// =================================
-
-document.querySelectorAll("nav a").forEach(link => {
-  link.addEventListener("click", () => {
-    console.log("Открыт раздел: " + link.textContent);
-  });
-});
+</body>
+</html>
