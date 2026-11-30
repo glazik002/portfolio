@@ -29,7 +29,7 @@ const webProjects = [
 const games = [
   {
     title: "Моя игра",
-    description: "человек который не может умереть",
+    description: "Человек который не может умереть",
     image: "https://i.postimg.cc/PJ8FW4j5/5e010d5c-eaf6-4c95-a711-701b36ccd3ea.png"
   }
 ];
